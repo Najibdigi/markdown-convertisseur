@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Convertisseur Markdown → HTML</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2em;
+    }
+    textarea {
+      width: 100%;
+      height: 300px;
+      font-family: monospace;
+      font-size: 1em;
+    }
+    .output {
+      background-color: #f4f4f4;
+      padding: 1em;
+      border: 1px solid #ccc;
+      white-space: pre-wrap;
+    }
+    button {
+      padding: 0.5em 1em;
+      margin-top: 1em;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Convertisseur Markdown → HTML</h1>
+
+  <form method="POST">
+    <label for="markdown">Texte Markdown :</label><br>
+    <textarea name="markdown" id="markdown">{{ markdown }}</textarea><br>
+    <button type="submit">Convertir</button>
+  </form>
+
+  {% if html %}
+    <h2>HTML généré :</h2>
+    <textarea class="output" id="html-output" readonly>{{ html }}</textarea><br>
+    <button onclick="copierHTML()">Copier le HTML</button>
+  {% endif %}
+
+  <script>
+    function copierHTML() {
+      const html = document.getElementById("html-output").value;
+      navigator.clipboard.writeText(html).then(() => {
+        alert("HTML copié !");
+      });
+    }
+  </script>
+</body>
+</html>
